@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fractions, Decimals & Percentages — Activities</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --explorer: #FF6B35;
+    --explorer-light: #FFF0EB;
+    --explorer-mid: #FFD4C2;
+    --navigator: #2EC4B6;
+    --navigator-light: #E8FDFB;
+    --navigator-mid: #B2EDE9;
+    --pioneer: #7B2FBE;
+    --pioneer-light: #F3EBFF;
+    --pioneer-mid: #D9BFFF;
+    --bg: #FAFAF8;
+    --text: #1A1A2E;
+    --card: #FFFFFF;
+    --radius: 18px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+    color: white;
+    padding: 36px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(46,196,182,0.15) 0%, transparent 60%),
+                radial-gradient(circle at 80% 50%, rgba(255,107,53,0.12) 0%, transparent 60%);
+  }
+  header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    letter-spacing: 0.5px;
+    position: relative;
+  }
+  header p {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    opacity: 0.75;
+    position: relative;
+  }
+
+  /* ── TAB BAR ── */
+  .tab-bar {
+    display: flex;
+    gap: 0;
+    background: white;
+    border-bottom: 2px solid #E5E7EB;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    overflow-x: auto;
+  }
+  .tab {
+    flex: 1;
+    min-width: 120px;
+    padding: 16px 8px 14px;
+    border: none;
+    background: white;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    color: #9CA3AF;
+  }
+  .tab .emoji { font-size: 1.4rem; }
+  .tab.explorer.active { color: var(--explorer); border-bottom-color: var(--explorer); background: var(--explorer-light); }
+  .tab.navigator.active { color: var(--navigator); border-bottom-color: var(--navigator); background: var(--navigator-light); }
+  .tab.pioneer.active { color: var(--pioneer); border-bottom-color: var(--pioneer); background: var(--pioneer-light); }
+  .tab:hover:not(.active) { background: #F9FAFB; color: var(--text); }
+
+  /* ── PANEL ── */
+  .panel { display: none; padding: 24px 16px 60px; max-width: 900px; margin: 0 auto; }
+  .panel.active { display: block; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    border-radius: var(--radius);
+    color: white;
+  }
+  .explorer .section-header { background: linear-gradient(135deg, #FF6B35, #FF9A5C); }
+  .navigator .section-header { background: linear-gradient(135deg, #2EC4B6, #54D8CB); }
+  .pioneer .section-header { background: linear-gradient(135deg, #7B2FBE, #A855F7); }
+  .section-header .badge {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+  }
+  .section-header div h2 { font-size: 1.3rem; font-weight: 900; }
+  .section-header div p { font-size: 0.85rem; opacity: 0.9; margin-top: 2px; }
+
+  /* ── ACTIVITY CARD ── */
+  .activity-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .activity-card:hover { transform: translateY(-2px); }
+  .explorer .activity-card { border-color: var(--explorer-mid); }
+  .navigator .activity-card { border-color: var(--navigator-mid); }
+  .pioneer .activity-card { border-color: var(--pioneer-mid); }
+
+  .card-title-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .explorer .card-title-bar { background: var(--explorer-light); color: #C43A00; }
+  .navigator .card-title-bar { background: var(--navigator-light); color: #0E8A83; }
+  .pioneer .card-title-bar { background: var(--pioneer-light); color: #5B1FA0; }
+  .card-title-bar .icon { font-size: 1.3rem; }
+  .card-title-bar .chevron { margin-left: auto; font-size: 0.8rem; transition: transform 0.25s; }
+  .card-title-bar.open .chevron { transform: rotate(180deg); }
+
+  .card-body { padding: 20px; display: none; }
+  .card-body.open { display: block; }
+
+  /* ── QUESTIONS ── */
+  .question-block {
+    background: #F9FAFB;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    border-left: 4px solid #E5E7EB;
+  }
+  .explorer .question-block { border-left-color: var(--explorer); }
+  .navigator .question-block { border-left-color: var(--navigator); }
+  .pioneer .question-block { border-left-color: var(--pioneer); }
+
+  .question-block p { font-weight: 700; font-size: 1rem; margin-bottom: 10px; line-height: 1.5; }
+  .question-block .hint { font-size: 0.82rem; color: #6B7280; font-weight: 600; margin-bottom: 8px; font-style: italic; }
+
+  /* ── INPUT & ANSWER ── */
+  .answer-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .answer-row input {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid #D1D5DB;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    width: 120px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .answer-row input:focus { border-color: #6B7280; }
+  .answer-row input.correct { border-color: #10B981; background: #ECFDF5; }
+  .answer-row input.wrong { border-color: #EF4444; background: #FEF2F2; }
+
+  .check-btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: white;
+  }
+  .explorer .check-btn { background: var(--explorer); }
+  .navigator .check-btn { background: var(--navigator); }
+  .pioneer .check-btn { background: var(--pioneer); }
+  .check-btn:hover { opacity: 0.85; transform: scale(1.03); }
+
+  .feedback {
+    font-weight: 800;
+    font-size: 0.9rem;
+    padding: 6px 0 0;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { color: #059669; }
+  .feedback.wrong { color: #DC2626; }
+
+  /* ── FRACTION VISUAL ── */
+  .fraction-visual {
+    display: flex;
+    gap: 4px;
+    margin: 12px 0;
+    flex-wrap: wrap;
+  }
+  .frac-box {
+    width: 36px; height: 36px;
+    border-radius: 6px;
+    border: 2px solid #D1D5DB;
+    background: white;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .frac-box.filled.explorer-fill { background: var(--explorer); border-color: #C43A00; }
+  .frac-box.filled.navigator-fill { background: var(--navigator); border-color: #0E8A83; }
+  .frac-box.filled.pioneer-fill { background: var(--pioneer); border-color: #5B1FA0; }
+
+  /* ── NUMBER LINE ── */
+  .number-line-wrap { margin: 12px 0; overflow-x: auto; }
+  .nl-svg { min-width: 300px; }
+
+  /* ── MATCHING ── */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+  .match-item {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid #D1D5DB;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    user-select: none;
+  }
+  .match-item:hover { border-color: #9CA3AF; background: #F9FAFB; }
+  .match-item.selected-left.explorer { border-color: var(--explorer); background: var(--explorer-light); color: #C43A00; }
+  .match-item.selected-left.navigator { border-color: var(--navigator); background: var(--navigator-light); color: #0E8A83; }
+  .match-item.selected-left.pioneer { border-color: var(--pioneer); background: var(--pioneer-light); color: #5B1FA0; }
+  .match-item.matched { border-color: #10B981 !important; background: #ECFDF5 !important; color: #059669 !important; pointer-events: none; }
+  .match-item.wrong-flash { border-color: #EF4444 !important; background: #FEF2F2 !important; }
+
+  /* ── DRAG SORT ── */
+  .sort-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+    min-height: 52px;
+  }
+  .sort-chip {
+    padding: 10px 16px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: grab;
+    user-select: none;
+    border: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .sort-chip:active { cursor: grabbing; opacity: 0.7; }
+  .explorer .sort-chip { background: var(--explorer-light); color: #C43A00; border-color: var(--explorer-mid); }
+  .navigator .sort-chip { background: var(--navigator-light); color: #0E8A83; border-color: var(--navigator-mid); }
+  .pioneer .sort-chip { background: var(--pioneer-light); color: #5B1FA0; border-color: var(--pioneer-mid); }
+  .sort-chip.drag-over { border-style: dashed; opacity: 0.6; }
+  .sort-chip.correct { background: #ECFDF5 !important; border-color: #10B981 !important; color: #059669 !important; }
+  .sort-chip.incorrect { background: #FEF2F2 !important; border-color: #EF4444 !important; color: #DC2626 !important; }
+
+  .sort-check-row { display: flex; gap: 10px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
+
+  /* ── PROGRESS ── */
+  .score-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-weight: 800;
+    font-size: 0.9rem;
+  }
+  .explorer .score-bar { background: var(--explorer-light); color: #C43A00; }
+  .navigator .score-bar { background: var(--navigator-light); color: #0E8A83; }
+  .pioneer .score-bar { background: var(--pioneer-light); color: #5B1FA0; }
+  .score-bar .stars { font-size: 1.1rem; letter-spacing: 2px; }
+
+  /* ── PLACE VALUE CHART ── */
+  .pv-table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.9rem; }
+  .pv-table th, .pv-table td {
+    border: 2px solid #D1D5DB;
+    padding: 8px 6px;
+    text-align: center;
+    font-weight: 700;
+  }
+  .pv-table th { background: #F3F4F6; font-size: 0.8rem; }
+  .pv-table td input {
+    width: 48px; padding: 6px 4px; border: none; background: transparent;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem;
+    text-align: center; outline: none;
+  }
+  .pv-table td input.correct { color: #059669; }
+  .pv-table td input.wrong { color: #DC2626; }
+
+  @media (max-width: 600px) {
+    .match-grid { grid-template-columns: 1fr; }
+    .pv-table { font-size: 0.78rem; }
+    .pv-table td input { width: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔢 Fractions, Decimals & Percentages</h1>
+  <p>Year 5–6 · Interactive Activities · Choose your group below</p>
+</header>
+
+<div class="tab-bar">
+  <button class="tab explorer active" onclick="switchTab('explorer')">
+    <span class="emoji">🧭</span> Explorers
+  </button>
+  <button class="tab navigator" onclick="switchTab('navigator')">
+    <span class="emoji">⚓</span> Navigators
+  </button>
+  <button class="tab pioneer" onclick="switchTab('pioneer')">
+    <span class="emoji">🚀</span> Pioneers
+  </button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     EXPLORERS (below — tenths focus, concrete support)
+═══════════════════════════════════════════════════════ -->
+<div id="panel-explorer" class="panel explorer active">
+
+  <div class="section-header">
+    <div class="badge">🧭</div>
+    <div>
+      <h2>Explorers</h2>
+      <p>Fractions & tenths — let's build our understanding step by step!</p>
+    </div>
+  </div>
+
+  <div class="score-bar">
+    <span>Your stars: </span>
+    <span class="stars" id="explorer-stars">⭐⭐⭐⭐⭐</span>
+    <span id="explorer-score" style="margin-left:auto">0 / 0 correct</span>
+  </div>
+
+  <!-- Activity 1: Fraction Tap -->
+  <div class="activity-card">
+    <div class="card-title-bar" onclick="toggleCard(this)">
+      <span class="icon">🟧</span>
+      <span>Activity 1 — Tap the Fraction</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <p style="font-weight:700; margin-bottom:10px;">Tap the boxes to shade in the fraction shown. Then type your answer as a decimal.</p>
+
+      <div class="question-block">
+        <p>Shade <strong>3 out of 10</strong> boxes to show <strong>3/10</strong>. Then write it as a decimal:</p>
+        <div class="fraction-visual" id="fv1">
+          <!-- 10 boxes generated by JS -->
+        </div>
+        <div class="answer-row">
+          <input type="text" id="fv1-ans" placeholder="0._" maxlength="4">
+          <button class="check-btn" onclick="checkFracVisual('fv1', 3, 10, 'fv1-ans', '0.3', 'fv1-fb', 'explorer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="fv1-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>Shade <strong>7 out of 10</strong> boxes to show <strong>7/10</strong>. Then write it as a decimal:</p>
+        <div class="fraction-visual" id="fv2"></div>
+        <div class="answer-row">
+          <input type="text" id="fv2-ans" placeholder="0._" maxlength="4">
+          <button class="check-btn" onclick="checkFracVisual('fv2', 7, 10, 'fv2-ans', '0.7', 'fv2-fb', 'explorer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="fv2-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>Shade <strong>1 out of 2</strong> boxes to show <strong>1/2</strong>. Then write it as a decimal:</p>
+        <div class="fraction-visual" id="fv3"></div>
+        <div class="answer-row">
+          <input type="text" id="fv3-ans" placeholder="0._" maxlength="4">
+          <button class="check-btn" onclick="checkFracVisual('fv3', 1, 2, 'fv3-ans', '0.5', 'fv3-fb', 'explorer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="fv3-fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity 2: Divide by 10 -->
+  <div class="activity-card">
+    <div class="card-title-bar" onclick="toggleCard(this)">
+      <span class="icon">➗</span>
+      <span>Activity 2 — Dividing by 10</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <p style="font-weight:700;margin-bottom:10px;">When we divide a whole number by 10, the digit moves one place to the right — into the tenths column.</p>
+
+      <div class="question-block">
+        <p class="hint">💡 Hint: 6 ÷ 10 = 6 tenths = 0.6</p>
+        <p>What is <strong>4 ÷ 10</strong>?</p>
+        <div class="answer-row">
+          <input type="text" id="div1" placeholder="0.__" maxlength="5">
+          <button class="check-btn" onclick="checkAnswer('div1','0.4','div1-fb','explorer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="div1-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>What is <strong>9 ÷ 10</strong>?</p>
+        <div class="answer-row">
+          <input type="text" id="div2" placeholder="0.__" maxlength="5">
+          <button class="check-btn" onclick="checkAnswer('div2','0.9','div2-fb','explorer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="div2-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>What is <strong>15 ÷ 10</strong>?</p>
+        <div class="answer-row">
+          <input type="text" id="div3" placeholder="__.__" maxlength="5">
+          <button class="check-btn" onclick="checkAnswer('div3','1.5','div3-fb','explorer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="div3-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>What is <strong>0.3 × 10</strong>? <em style="color:#6B7280;font-size:0.85rem">(this time we go the other way!)</em></p>
+        <div class="answer-row">
+          <input type="text" id="div4" placeholder="___" maxlength="4">
+          <button class="check-btn" onclick="checkAnswer('div4','3','div4-fb','explorer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="div4-fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity 3: Order on Number Line -->
+  <div class="activity-card">
+    <div class="card-title-bar" onclick="toggleCard(this)">
+      <span class="icon">📏</span>
+      <span>Activity 3 — Sort Smallest to Biggest</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <p style="font-weight:700;margin-bottom:8px;">Drag the numbers to put them in order from <strong>smallest → biggest</strong>.</p>
+
+      <div class="question-block">
+        <p>Order these fractions and decimals:</p>
+        <div class="sort-list" id="sort1" ondragover="allowDrop(event)" ondrop="drop(event,'sort1')"></div>
+        <div class="sort-check-row">
+          <button class="check-btn" onclick="checkSort('sort1', ['1/10','3/10','0.5','7/10','9/10'], 'sort1-fb', 'explorer')">Check Order ✓</button>
+          <button class="check-btn" style="background:#9CA3AF" onclick="shuffleSort('sort1', ['1/10','3/10','0.5','7/10','9/10'], 'explorer')">Shuffle 🔀</button>
+        </div>
+        <div class="feedback" id="sort1-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>Order these mixed numbers and fractions:</p>
+        <div class="sort-list" id="sort2" ondragover="allowDrop(event)" ondrop="drop(event,'sort2')"></div>
+        <div class="sort-check-row">
+          <button class="check-btn" onclick="checkSort('sort2', ['1/4','1/2','3/4','1','1¼'], 'sort2-fb', 'explorer')">Check Order ✓</button>
+          <button class="check-btn" style="background:#9CA3AF" onclick="shuffleSort('sort2', ['1/4','1/2','3/4','1','1¼'], 'explorer')">Shuffle 🔀</button>
+        </div>
+        <div class="feedback" id="sort2-fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity 4: Match -->
+  <div class="activity-card">
+    <div class="card-title-bar" onclick="toggleCard(this)">
+      <span class="icon">🔗</span>
+      <span>Activity 4 — Match the Equivalent</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <p style="font-weight:700;margin-bottom:10px;">Tap a fraction on the left, then tap its matching decimal on the right.</p>
+      <div class="match-grid">
+        <div class="match-col" id="exp-match-left">
+          <div class="match-item" data-id="m1" onclick="selectMatch(this,'left','explorer')">1/2</div>
+          <div class="match-item" data-id="m2" onclick="selectMatch(this,'left','explorer')">3/10</div>
+          <div class="match-item" data-id="m3" onclick="selectMatch(this,'left','explorer')">1/4</div>
+          <div class="match-item" data-id="m4" onclick="selectMatch(this,'left','explorer')">7/10</div>
+        </div>
+        <div class="match-col" id="exp-match-right">
+          <div class="match-item" data-id="m3" onclick="selectMatch(this,'right','explorer')">0.25</div>
+          <div class="match-item" data-id="m1" onclick="selectMatch(this,'right','explorer')">0.5</div>
+          <div class="match-item" data-id="m4" onclick="selectMatch(this,'right','explorer')">0.7</div>
+          <div class="match-item" data-id="m2" onclick="selectMatch(this,'right','explorer')">0.3</div>
+        </div>
+      </div>
+      <div class="feedback show" id="exp-match-fb" style="color:#6B7280">Tap a card on each side to match them!</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     NAVIGATORS (at level — hundredths, equivalents, %)
+═══════════════════════════════════════════════════════ -->
+<div id="panel-navigator" class="panel navigator">
+
+  <div class="section-header">
+    <div class="badge">⚓</div>
+    <div>
+      <h2>Navigators</h2>
+      <p>Hundredths, equivalents & percentages — chart your course!</p>
+    </div>
+  </div>
+
+  <div class="score-bar">
+    <span>Your stars: </span>
+    <span class="stars" id="navigator-stars">⭐⭐⭐⭐⭐</span>
+    <span id="navigator-score" style="margin-left:auto">0 / 0 correct</span>
+  </div>
+
+  <!-- Activity 1: Place Value Chart -->
+  <div class="activity-card">
+    <div class="card-title-bar" onclick="toggleCard(this)">
+      <span class="icon">📊</span>
+      <span>Activity 1 — Place Value Challenge</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <p style="font-weight:700;margin-bottom:12px;">Fill in the place value chart for each decimal. Type each digit in the correct column.</p>
+
+      <div class="question-block">
+        <p>Fill in the chart for <strong>3.47</strong></p>
+        <table class="pv-table">
+          <tr><th>Ones</th><th>.</th><th>Tenths</th><th>Hundredths</th></tr>
+          <tr>
+            <td><input type="text" maxlength="1" id="pv1-ones" placeholder="?"></td>
+            <td style="background:#F3F4F6;color:#9CA3AF">.</td>
+            <td><input type="text" maxlength="1" id="pv1-tenth" placeholder="?"></td>
+            <td><input type="text" maxlength="1" id="pv1-hund" placeholder="?"></td>
+          </tr>
+        </table>
+        <div class="answer-row">
+          <button class="check-btn" onclick="checkPV(['pv1-ones','pv1-tenth','pv1-hund'],['3','4','7'],'pv1-fb','navigator')">Check ✓</button>
+        </div>
+        <div class="feedback" id="pv1-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>Fill in the chart for <strong>0.85</strong></p>
+        <table class="pv-table">
+          <tr><th>Ones</th><th>.</th><th>Tenths</th><th>Hundredths</th></tr>
+          <tr>
+            <td><input type="text" maxlength="1" id="pv2-ones" placeholder="?"></td>
+            <td style="background:#F3F4F6;color:#9CA3AF">.</td>
+            <td><input type="text" maxlength="1" id="pv2-tenth" placeholder="?"></td>
+            <td><input type="text" maxlength="1" id="pv2-hund" placeholder="?"></td>
+          </tr>
+        </table>
+        <div class="answer-row">
+          <button class="check-btn" onclick="checkPV(['pv2-ones','pv2-tenth','pv2-hund'],['0','8','5'],'pv2-fb','navigator')">Check ✓</button>
+        </div>
+        <div class="feedback" id="pv2-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>Which is bigger? <strong>0.4</strong> or <strong>0.38</strong>? Type the bigger number:</p>
+        <p class="hint">💡 Hint: 0.4 = 0.40 — write the same number of decimal places to compare!</p>
+        <div class="answer-row">
+          <input type="text" id="pv3" placeholder="0.__" maxlength="5">
+          <button class="check-btn" onclick="checkAnswer('pv3','0.4','pv3-fb','navigator')">Check ✓</button>
+        </div>
+        <div class="feedback" id="pv3-fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity 2: Percentages -->
+  <div class="activity-card">
+    <div class="card-title-bar" onclick="toggleCard(this)">
+      <span class="icon">💯</span>
+      <span>Activity 2 — Percentages Are Fractions of 100</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <p style="font-weight:700;margin-bottom:10px;">Remember: <strong>50% = 50/100 = 0.5</strong> · <strong>25% = 25/100 = 0.25</strong> · <strong>10% = 10/100 = 0.1</strong></p>
+
+      <div class="question-block">
+        <p>Write <strong>75%</strong> as a decimal:</p>
+        <div class="answer-row">
+          <input type="text" id="pc1" placeholder="0.__" maxlength="5">
+          <button class="check-btn" onclick="checkAnswer('pc1','0.75','pc1-fb','navigator')">Check ✓</button>
+        </div>
+        <div class="feedback" id="pc1-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>Write <strong>0.6</strong> as a percentage:</p>
+        <div class="answer-row">
+          <input type="text" id="pc2" placeholder="__%">  
+          <button class="check-btn" onclick="checkAnswer('pc2','60%','pc2-fb','navigator')">Check ✓</button>
+        </div>
+        <div class="feedback" id="pc2-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>Write <strong>1/4</strong> as a percentage:</p>
+        <div class="answer-row">
+          <input type="text" id="pc3" placeholder="__%">
+          <button class="check-btn" onclick="checkAnswer('pc3','25%','pc3-fb','navigator')">Check ✓</button>
+        </div>
+        <div class="feedback" id="pc3-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>Write <strong>0.08</strong> as a percentage:</p>
+        <p class="hint">💡 Hint: hundredths × 100 = percentage</p>
+        <div class="answer-row">
+          <input type="text" id="pc4" placeholder="__%">
+          <button class="check-btn" onclick="checkAnswer('pc4','8%','pc4-fb','navigator')">Check ✓</button>
+        </div>
+        <div class="feedback" id="pc4-fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity 3: Equivalent Families Match -->
+  <div class="activity-card">
+    <div class="card-title-bar" onclick="toggleCard(this)">
+      <span class="icon">🔗</span>
+      <span>Activity 3 — Equivalence Match (All Three!)</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <p style="font-weight:700;margin-bottom:10px;">Each fraction has one matching decimal AND one matching percentage. Tap a card on the left, then its match on the right.</p>
+      <div class="match-grid">
+        <div class="match-col" id="nav-match-left">
+          <div class="match-item" data-id="n1" onclick="selectMatch(this,'left','navigator')">1/2</div>
+          <div class="match-item" data-id="n2" onclick="selectMatch(this,'left','navigator')">3/4</div>
+          <div class="match-item" data-id="n3" onclick="selectMatch(this,'left','navigator')">1/5</div>
+          <div class="match-item" data-id="n4" onclick="selectMatch(this,'left','navigator')">3/100</div>
+        </div>
+        <div class="match-col" id="nav-match-right">
+          <div class="match-item" data-id="n3" onclick="selectMatch(this,'right','navigator')">20%</div>
+          <div class="match-item" data-id="n1" onclick="selectMatch(this,'right','navigator')">50%</div>
+          <div class="match-item" data-id="n4" onclick="selectMatch(this,'right','navigator')">3%</div>
+          <div class="match-item" data-id="n2" onclick="selectMatch(this,'right','navigator')">75%</div>
+        </div>
+      </div>
+      <div class="feedback show" id="nav-match-fb" style="color:#6B7280">Tap a card on each side to match them!</div>
+    </div>
+  </div>
+
+  <!-- Activity 4: Sort decimals to 2dp -->
+  <div class="activity-card">
+    <div class="card-title-bar" onclick="toggleCard(this)">
+      <span class="icon">📐</span>
+      <span>Activity 4 — Order to Two Decimal Places</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <p style="font-weight:700;margin-bottom:8px;">Drag the numbers into order from <strong>smallest → biggest</strong>.</p>
+
+      <div class="question-block">
+        <p>Order these decimals:</p>
+        <div class="sort-list" id="nsort1" ondragover="allowDrop(event)" ondrop="drop(event,'nsort1')"></div>
+        <div class="sort-check-row">
+          <button class="check-btn" onclick="checkSort('nsort1', ['0.09','0.2','0.25','0.5','0.75'], 'nsort1-fb', 'navigator')">Check ✓</button>
+          <button class="check-btn" style="background:#9CA3AF" onclick="shuffleSort('nsort1', ['0.09','0.2','0.25','0.5','0.75'], 'navigator')">Shuffle 🔀</button>
+        </div>
+        <div class="feedback" id="nsort1-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>Order these mixed representations:</p>
+        <div class="sort-list" id="nsort2" ondragover="allowDrop(event)" ondrop="drop(event,'nsort2')"></div>
+        <div class="sort-check-row">
+          <button class="check-btn" onclick="checkSort('nsort2', ['10%','1/4','0.3','50%','3/4'], 'nsort2-fb', 'navigator')">Check ✓</button>
+          <button class="check-btn" style="background:#9CA3AF" onclick="shuffleSort('nsort2', ['10%','1/4','0.3','50%','3/4'], 'navigator')">Shuffle 🔀</button>
+        </div>
+        <div class="feedback" id="nsort2-fb"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     PIONEERS (challenge — thousandths, conversions, %)
+═══════════════════════════════════════════════════════ -->
+<div id="panel-pioneer" class="panel pioneer">
+
+  <div class="section-header">
+    <div class="badge">🚀</div>
+    <div>
+      <h2>Pioneers</h2>
+      <p>Thousandths, improper fractions & deeper connections — push your thinking!</p>
+    </div>
+  </div>
+
+  <div class="score-bar">
+    <span>Your stars: </span>
+    <span class="stars" id="pioneer-stars">⭐⭐⭐⭐⭐</span>
+    <span id="pioneer-score" style="margin-left:auto">0 / 0 correct</span>
+  </div>
+
+  <!-- Activity 1: Thousandths place value -->
+  <div class="activity-card">
+    <div class="card-title-bar" onclick="toggleCard(this)">
+      <span class="icon">🔬</span>
+      <span>Activity 1 — Thousandths Place Value</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <p style="font-weight:700;margin-bottom:12px;">Fill the full place value chart including thousandths.</p>
+
+      <div class="question-block">
+        <p>Fill in the chart for <strong>4.316</strong></p>
+        <table class="pv-table">
+          <tr><th>Ones</th><th>.</th><th>Tenths</th><th>Hundredths</th><th>Thousandths</th></tr>
+          <tr>
+            <td><input type="text" maxlength="1" id="ppv1a" placeholder="?"></td>
+            <td style="background:#F3F4F6;color:#9CA3AF">.</td>
+            <td><input type="text" maxlength="1" id="ppv1b" placeholder="?"></td>
+            <td><input type="text" maxlength="1" id="ppv1c" placeholder="?"></td>
+            <td><input type="text" maxlength="1" id="ppv1d" placeholder="?"></td>
+          </tr>
+        </table>
+        <div class="answer-row">
+          <button class="check-btn" onclick="checkPV(['ppv1a','ppv1b','ppv1c','ppv1d'],['4','3','1','6'],'ppv1-fb','pioneer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="ppv1-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>What is <strong>2.4 × 100</strong>?</p>
+        <div class="answer-row">
+          <input type="text" id="ppv2" placeholder="___" maxlength="5">
+          <button class="check-btn" onclick="checkAnswer('ppv2','240','ppv2-fb','pioneer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="ppv2-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>What is <strong>5 ÷ 1000</strong>?</p>
+        <p class="hint">💡 Hint: the digit moves 3 places to the right</p>
+        <div class="answer-row">
+          <input type="text" id="ppv3" placeholder="0.00_" maxlength="6">
+          <button class="check-btn" onclick="checkAnswer('ppv3','0.005','ppv3-fb','pioneer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="ppv3-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>What is <strong>1.3 × 10</strong>?</p>
+        <div class="answer-row">
+          <input type="text" id="ppv4" placeholder="___" maxlength="4">
+          <button class="check-btn" onclick="checkAnswer('ppv4','13','ppv4-fb','pioneer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="ppv4-fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity 2: Mixed numbers & improper -->
+  <div class="activity-card">
+    <div class="card-title-bar" onclick="toggleCard(this)">
+      <span class="icon">🔄</span>
+      <span>Activity 2 — Mixed Numbers & Improper Fractions</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <p style="font-weight:700;margin-bottom:10px;">Convert between mixed numbers and improper fractions. They mean the same thing!</p>
+
+      <div class="question-block">
+        <p>Write <strong>2¾</strong> as an improper fraction (over 4):</p>
+        <p class="hint">💡 Hint: 2 × 4 = 8, then add the numerator</p>
+        <div class="answer-row">
+          <input type="text" id="imp1" placeholder="__/4" maxlength="5">
+          <button class="check-btn" onclick="checkAnswer('imp1','11/4','imp1-fb','pioneer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="imp1-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>Write <strong>17/5</strong> as a mixed number:</p>
+        <p class="hint">💡 Hint: how many whole 5s fit into 17? What's left over?</p>
+        <div class="answer-row">
+          <input type="text" id="imp2" placeholder="_ _/5" maxlength="6">
+          <button class="check-btn" onclick="checkAnswer('imp2','3 2/5','imp2-fb','pioneer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="imp2-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>Write <strong>3½</strong> as a decimal:</p>
+        <div class="answer-row">
+          <input type="text" id="imp3" placeholder="_.__" maxlength="5">
+          <button class="check-btn" onclick="checkAnswer('imp3','3.5','imp3-fb','pioneer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="imp3-fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity 3: Full equivalence match -->
+  <div class="activity-card">
+    <div class="card-title-bar" onclick="toggleCard(this)">
+      <span class="icon">🎯</span>
+      <span>Activity 3 — Full Conversion Challenge</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <p style="font-weight:700;margin-bottom:10px;">Convert each value into <em>all three forms</em>. Fill in the blanks.</p>
+
+      <div class="question-block">
+        <p>Complete the row: <strong>2/5 = _____ = _____%</strong></p>
+        <p class="hint">💡 To get hundredths: ×20 top and bottom → 40/100</p>
+        <div class="answer-row">
+          <input type="text" id="conv1a" placeholder="0.__" maxlength="5" style="width:80px">
+          <span style="font-weight:800">decimal,</span>
+          <input type="text" id="conv1b" placeholder="__%"  maxlength="5" style="width:70px">
+          <button class="check-btn" onclick="checkMulti(['conv1a','conv1b'],['0.4','40%'],'conv1-fb','pioneer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="conv1-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>Complete the row: <strong>0.65 = ____/100 = _____%</strong></p>
+        <div class="answer-row">
+          <input type="text" id="conv2a" placeholder="__/100" maxlength="7" style="width:90px">
+          <span style="font-weight:800">fraction,</span>
+          <input type="text" id="conv2b" placeholder="__%"  maxlength="5" style="width:70px">
+          <button class="check-btn" onclick="checkMulti(['conv2a','conv2b'],['65/100','65%'],'conv2-fb','pioneer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="conv2-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>Complete the row: <strong>35% = _____ decimal = _____/100</strong></p>
+        <div class="answer-row">
+          <input type="text" id="conv3a" placeholder="0.__" maxlength="5" style="width:80px">
+          <input type="text" id="conv3b" placeholder="__/100"  maxlength="7" style="width:90px">
+          <button class="check-btn" onclick="checkMulti(['conv3a','conv3b'],['0.35','35/100'],'conv3-fb','pioneer')">Check ✓</button>
+        </div>
+        <div class="feedback" id="conv3-fb"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity 4: Ordering to 3dp -->
+  <div class="activity-card">
+    <div class="card-title-bar" onclick="toggleCard(this)">
+      <span class="icon">🏆</span>
+      <span>Activity 4 — Order to Three Decimal Places</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="card-body">
+      <p style="font-weight:700;margin-bottom:8px;">Drag into order from <strong>smallest → biggest</strong>. Watch those thousandths!</p>
+
+      <div class="question-block">
+        <p>Order these decimals to three places:</p>
+        <div class="sort-list" id="psort1" ondragover="allowDrop(event)" ondrop="drop(event,'psort1')"></div>
+        <div class="sort-check-row">
+          <button class="check-btn" onclick="checkSort('psort1',['0.099','0.1','0.109','0.19','0.901'],'psort1-fb','pioneer')">Check ✓</button>
+          <button class="check-btn" style="background:#9CA3AF" onclick="shuffleSort('psort1',['0.099','0.1','0.109','0.19','0.901'],'pioneer')">Shuffle 🔀</button>
+        </div>
+        <div class="feedback" id="psort1-fb"></div>
+      </div>
+
+      <div class="question-block">
+        <p>Order this mixed set (fractions, decimals, percentages, mixed numbers):</p>
+        <div class="sort-list" id="psort2" ondragover="allowDrop(event)" ondrop="drop(event,'psort2')"></div>
+        <div class="sort-check-row">
+          <button class="check-btn" onclick="checkSort('psort2',['1/5','25%','0.3','2/5','1/2'],'psort2-fb','pioneer')">Check ✓</button>
+          <button class="check-btn" style="background:#9CA3AF" onclick="shuffleSort('psort2',['1/5','25%','0.3','2/5','1/2'],'pioneer')">Shuffle 🔀</button>
+        </div>
+        <div class="feedback" id="psort2-fb"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── TAB SWITCHING ─────────────────────────────────────────────────
+function switchTab(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  document.querySelector('.tab.' + name).classList.add('active');
+}
+
+// ── CARD TOGGLE ───────────────────────────────────────────────────
+function toggleCard(titleBar) {
+  titleBar.classList.toggle('open');
+  titleBar.nextElementSibling.classList.toggle('open');
+}
+
+// ── SCORE TRACKING ────────────────────────────────────────────────
+const scores = { explorer: {c:0, t:0}, navigator: {c:0, t:0}, pioneer: {c:0, t:0} };
+
+function updateScore(group, correct) {
+  scores[group].t++;
+  if (correct) scores[group].c++;
+  const pct = scores[group].t === 0 ? 1 : scores[group].c / scores[group].t;
+  const stars = Math.round(pct * 5);
+  const starStr = '⭐'.repeat(stars) + '☆'.repeat(5 - stars);
+  document.getElementById(group + '-stars').textContent = starStr;
+  document.getElementById(group + '-score').textContent = scores[group].c + ' / ' + scores[group].t + ' correct';
+}
+
+// ── ANSWER CHECKING ───────────────────────────────────────────────
+function normalize(s) { return s.trim().toLowerCase().replace(/\s+/g,''); }
+
+function checkAnswer(inputId, correct, fbId, group) {
+  const input = document.getElementById(inputId);
+  const fb = document.getElementById(fbId);
+  const val = normalize(input.value);
+  const ok = val === normalize(correct);
+  input.className = ok ? 'correct' : 'wrong';
+  fb.className = 'feedback show ' + (ok ? 'correct' : 'wrong');
+  fb.textContent = ok ? '✅ Correct! Well done!' : '❌ Not quite — the answer is ' + correct + '. Try to understand why!';
+  updateScore(group, ok);
+}
+
+function checkMulti(inputIds, corrects, fbId, group) {
+  let allOk = true;
+  inputIds.forEach((id, i) => {
+    const input = document.getElementById(id);
+    const ok = normalize(input.value) === normalize(corrects[i]);
+    input.className = ok ? 'correct' : 'wrong';
+    if (!ok) allOk = false;
+  });
+  const fb = document.getElementById(fbId);
+  fb.className = 'feedback show ' + (allOk ? 'correct' : 'wrong');
+  fb.textContent = allOk ? '✅ Excellent! All correct!' : '❌ Check your answers — correct answers are: ' + corrects.join(' and ');
+  updateScore(group, allOk);
+}
+
+function checkPV(inputIds, corrects, fbId, group) {
+  checkMulti(inputIds, corrects, fbId, group);
+}
+
+// ── FRACTION VISUAL ───────────────────────────────────────────────
+function initFracVisual(id, total, fillClass) {
+  const container = document.getElementById(id);
+  container.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const box = document.createElement('div');
+    box.className = 'frac-box';
+    box.dataset.index = i;
+    box.addEventListener('click', () => {
+      box.classList.toggle('filled');
+      box.classList.toggle(fillClass);
+    });
+    container.appendChild(box);
+  }
+}
+
+function checkFracVisual(visId, expected, total, inputId, correctDec, fbId, group) {
+  const boxes = document.querySelectorAll('#' + visId + ' .frac-box');
+  const filled = Array.from(boxes).filter(b => b.classList.contains('filled')).length;
+  const input = document.getElementById(inputId);
+  const decOk = normalize(input.value) === normalize(correctDec);
+  const fracOk = filled === expected;
+  const ok = decOk && fracOk;
+  input.className = decOk ? 'correct' : 'wrong';
+  const fb = document.getElementById(fbId);
+  fb.className = 'feedback show ' + (ok ? 'correct' : 'wrong');
+  if (!fracOk) fb.textContent = '❌ You shaded ' + filled + ' boxes — try shading exactly ' + expected + ' out of ' + total;
+  else if (!decOk) fb.textContent = '❌ Shading looks right! But the decimal should be ' + correctDec;
+  else fb.textContent = '✅ Perfect! ' + expected + '/' + total + ' = ' + correctDec;
+  updateScore(group, ok);
+}
+
+// ── DRAG SORT ─────────────────────────────────────────────────────
+let dragEl = null;
+
+function shuffleSort(listId, items, group) {
+  const shuffled = [...items].sort(() => Math.random() - 0.5);
+  const list = document.getElementById(listId);
+  list.innerHTML = '';
+  const fb = document.getElementById(listId + '-fb');
+  if (fb) { fb.className = 'feedback'; fb.textContent = ''; }
+  shuffled.forEach(text => {
+    const chip = document.createElement('div');
+    chip.className = 'sort-chip';
+    chip.textContent = text;
+    chip.draggable = true;
+    chip.addEventListener('dragstart', e => { dragEl = chip; chip.style.opacity = '0.5'; });
+    chip.addEventListener('dragend', () => { dragEl = null; chip.style.opacity = '1'; });
+    chip.addEventListener('dragover', e => { e.preventDefault(); chip.classList.add('drag-over'); });
+    chip.addEventListener('dragleave', () => chip.classList.remove('drag-over'));
+    chip.addEventListener('drop', e => {
+      e.preventDefault();
+      chip.classList.remove('drag-over');
+      if (dragEl && dragEl !== chip) {
+        const parent = chip.parentNode;
+        const allChips = [...parent.children];
+        const fromIdx = allChips.indexOf(dragEl);
+        const toIdx = allChips.indexOf(chip);
+        if (fromIdx < toIdx) parent.insertBefore(dragEl, chip.nextSibling);
+        else parent.insertBefore(dragEl, chip);
+      }
+    });
+    // Touch support
+    chip.addEventListener('touchstart', touchStart, { passive: true });
+    chip.addEventListener('touchmove', touchMove, { passive: false });
+    chip.addEventListener('touchend', touchEnd);
+    list.appendChild(chip);
+  });
+}
+
+function allowDrop(e) { e.preventDefault(); }
+function drop(e, listId) { e.preventDefault(); }
+
+function checkSort(listId, correctOrder, fbId, group) {
+  const chips = [...document.getElementById(listId).children];
+  const current = chips.map(c => c.textContent.trim());
+  const ok = JSON.stringify(current) === JSON.stringify(correctOrder);
+  chips.forEach((c, i) => {
+    c.className = 'sort-chip ' + (current[i] === correctOrder[i] ? 'correct' : 'incorrect');
+  });
+  const fb = document.getElementById(fbId);
+  fb.className = 'feedback show ' + (ok ? 'correct' : 'wrong');
+  fb.textContent = ok ? '✅ Perfect order! Great work!' : '❌ Not quite — green ones are in the right place. Keep rearranging!';
+  updateScore(group, ok);
+}
+
+// Touch drag support
+let touchDragEl = null, touchClone = null;
+function touchStart(e) {
+  touchDragEl = e.currentTarget;
+  const rect = touchDragEl.getBoundingClientRect();
+  touchClone = touchDragEl.cloneNode(true);
+  touchClone.style.cssText = `position:fixed;top:${rect.top}px;left:${rect.left}px;width:${rect.width}px;opacity:0.7;pointer-events:none;z-index:9999;`;
+  document.body.appendChild(touchClone);
+}
+function touchMove(e) {
+  e.preventDefault();
+  const t = e.touches[0];
+  if (touchClone) { touchClone.style.top = (t.clientY - 20) + 'px'; touchClone.style.left = (t.clientX - 40) + 'px'; }
+  touchClone && (touchClone.style.display = 'block');
+}
+function touchEnd(e) {
+  if (touchClone) { document.body.removeChild(touchClone); touchClone = null; }
+  const t = e.changedTouches[0];
+  const el = document.elementFromPoint(t.clientX, t.clientY);
+  const target = el && el.classList.contains('sort-chip') ? el : null;
+  if (target && target !== touchDragEl) {
+    const parent = target.parentNode;
+    const all = [...parent.children];
+    const fi = all.indexOf(touchDragEl), ti = all.indexOf(target);
+    if (fi < ti) parent.insertBefore(touchDragEl, target.nextSibling);
+    else parent.insertBefore(touchDragEl, target);
+  }
+  touchDragEl = null;
+}
+
+// ── MATCHING GAME ─────────────────────────────────────────────────
+let matchSelected = { left: null, right: null };
+
+function selectMatch(el, side, group) {
+  if (el.classList.contains('matched')) return;
+  const other = side === 'left' ? 'right' : 'left';
+
+  // Deselect same side
+  const container = el.closest('.match-col');
+  container.querySelectorAll('.match-item').forEach(i => {
+    if (!i.classList.contains('matched')) i.classList.remove('selected-left');
+  });
+  el.classList.add('selected-left', group);
+  matchSelected[side] = el;
+
+  // Try to match
+  if (matchSelected.left && matchSelected.right) {
+    const idL = matchSelected.left.dataset.id;
+    const idR = matchSelected.right.dataset.id;
+    const panel = el.closest('.panel');
+    const fbId = panel.id.replace('panel-', '') + '-match-fb';
+    const fb = document.getElementById(fbId) || panel.querySelector('[id$="-match-fb"]');
+
+    if (idL === idR) {
+      matchSelected.left.classList.remove('selected-left', group);
+      matchSelected.right.classList.remove('selected-left', group);
+      matchSelected.left.classList.add('matched');
+      matchSelected.right.classList.add('matched');
+      if (fb) { fb.className = 'feedback show correct'; fb.textContent = '✅ Match! Keep going!'; }
+      updateScore(group, true);
+      // Check if all matched
+      setTimeout(() => {
+        const allMatched = panel.querySelectorAll('.match-item:not(.matched)').length === 0;
+        if (allMatched && fb) { fb.textContent = '🎉 All matched! Amazing!'; }
+      }, 300);
+    } else {
+      matchSelected.left.classList.add('wrong-flash');
+      matchSelected.right.classList.add('wrong-flash');
+      if (fb) { fb.className = 'feedback show wrong'; fb.textContent = '❌ Not a match — try again!'; }
+      updateScore(group, false);
+      setTimeout(() => {
+        if (matchSelected.left) matchSelected.left.classList.remove('selected-left', group, 'wrong-flash');
+        if (matchSelected.right) matchSelected.right.classList.remove('selected-left', group, 'wrong-flash');
+        matchSelected = { left: null, right: null };
+      }, 600);
+      return;
+    }
+    matchSelected = { left: null, right: null };
+  }
+}
+
+// ── INIT ──────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  // Fraction visuals
+  initFracVisual('fv1', 10, 'explorer-fill');
+  initFracVisual('fv2', 10, 'explorer-fill');
+  initFracVisual('fv3', 2, 'explorer-fill');
+
+  // Sort lists
+  shuffleSort('sort1', ['1/10','3/10','0.5','7/10','9/10'], 'explorer');
+  shuffleSort('sort2', ['1/4','1/2','3/4','1','1¼'], 'explorer');
+  shuffleSort('nsort1', ['0.09','0.2','0.25','0.5','0.75'], 'navigator');
+  shuffleSort('nsort2', ['10%','1/4','0.3','50%','3/4'], 'navigator');
+  shuffleSort('psort1', ['0.099','0.1','0.109','0.19','0.901'], 'pioneer');
+  shuffleSort('psort2', ['1/5','25%','0.3','2/5','1/2'], 'pioneer');
+});
+</script>
+</body>
+</html>
